@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aplikacja A</title>
+    <link rel="stylesheet" href="/app-a/styles.css" />
+    <script src="/app-a/client-context.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <p class="eyebrow">Frontend A JavaScript</p>
+        <h1 id="pageTitle">Ladowanie kontekstu</h1>
+        <p class="lead">
+          Ten widok jest jednym pathem frontendu A. JavaScript czyta query params z location.search i wybiera ekran po formName.
+        </p>
+
+        <div class="state">
+          <div>
+            <span>firstId</span>
+            <strong id="firstIdValue">-</strong>
+          </div>
+          <div>
+            <span>secondId</span>
+            <strong id="secondIdValue">-</strong>
+          </div>
+          <div>
+            <span>formName</span>
+            <strong id="formNameValue">-</strong>
+          </div>
+          <div>
+            <span>return mode</span>
+            <strong id="returnModeValue">-</strong>
+          </div>
+        </div>
+
+        <div id="selectedView" class="view-box"></div>
+
+        <form method="POST" action="/app-b/entry">
+          <input type="hidden" name="firstId" id="firstIdInput" />
+          <input type="hidden" name="secondId" id="secondIdInput" />
+          <input type="hidden" name="formName" id="formNameInput" />
+          <input type="hidden" name="sourceApp" value="A" />
+          <input type="hidden" name="startedAt" id="startedAtInput" />
+          <button type="submit">POST do aplikacji B</button>
+        </form>
+      </section>
+
+      <section class="panel secondary">
+        <h2>Parametry odczytane przez JS</h2>
+        <dl id="queryDetails"></dl>
+      </section>
+    </main>
+  </body>
+</html>
